@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prueba-posthog-api"
+version = "0.1.0"
+description = "FastAPI backend with DDD architecture for analytics management"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+authors = [{ name = "LlamitAI", email = "tech@llamitai.com" }]
+dependencies = [
+  "fastapi==0.128.0",
+  "uvicorn[standard]==0.38.0",
+  "pydantic-settings==2.11.0",
+  "sqlalchemy==2.0.43",
+  "psycopg[binary]==3.2.12",
+  "structlog==25.4.0",
+  "orjson==3.11.4",
+  "httpx==0.28.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==8.4.2",
+  "pytest-asyncio==1.2.0",
+  "ruff==0.13.1",
+  "mypy==1.18.2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py", "tests.py"]
+addopts = "--tb=short --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
